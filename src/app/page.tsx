@@ -3,26 +3,26 @@ import Icon, { type IconName } from '@/components/Icon';
 import Img from '@/components/Img';
 import QuoteSection from '@/components/QuoteSection';
 import { SplitTitle } from '@/components/Rich';
-import { CtaBand, HeroCtas, Process, SecHead, ServiceGrid } from '@/components/sections';
+import { AllServicesList, CtaBand, HeroCtas, Process, SecHead, ServiceGrid } from '@/components/sections';
 import { signs } from '@/content/shared';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Roof Repairs Sydney | Leak, Tile & Metal Roofing | SPR Roofing',
   description:
-    'Roof repairs Sydney-wide for homes and businesses: leak repairs, tile and metal roofing, restorations, gutters and storm damage. Send a few photos for a clear quote.',
+    'Professional roofing and property maintenance across Sydney: roof repairs, leak detection, roof replacement, tile and Colorbond roofing, gutters, skylights and storm damage. Free quotes.',
   path: '/',
 });
 
 const trust: { icon: IconName; text: string }[] = [
-  { icon: 'clock', text: 'Reliable service' },
-  { icon: 'star', text: 'Professional workmanship' },
+  { icon: 'clock', text: 'Reliable workmanship' },
+  { icon: 'star', text: 'Quality service' },
   { icon: 'dollar', text: 'Competitive pricing' },
   { icon: 'home', text: 'Homes & businesses' },
   { icon: 'pin', text: 'Sydney-wide' },
 ];
 
-const why = ['Reliable service', 'Professional workmanship', 'Competitive pricing', 'Residential & commercial properties', 'Sydney-wide service'];
+const why = ['Reliable workmanship', 'Competitive pricing', 'Quality service', 'Free, no-obligation quotes', 'Residential & commercial properties', 'Sydney-wide service'];
 
 export default function HomePage() {
   return (
@@ -37,20 +37,20 @@ export default function HomePage() {
         <div className="hp-edge" aria-hidden="true" />
         <div className="wrap hp-grid">
           <div className="hp-copy">
-            <p className="kicker hp-kicker">Sydney&apos;s roofing &amp; roof repair specialists</p>
+            <p className="kicker hp-kicker">Professional roofing &amp; property maintenance</p>
             <h1 className="ph-title hp-title"><SplitTitle text="Roof repairs *Sydney* can rely on" /></h1>
             <p className="hp-lead">
-              From a small leak or damaged tiles to a complete roof restoration, our team is ready to help. Your roof. Our responsibility.
+              Comprehensive roofing solutions for residential and commercial properties across Sydney. Whether you need a minor repair, a leak investigation or a complete new roof, we are ready to assist.
             </p>
             <HeroCtas />
             <ul className="chips">
-              {['Leak repairs', 'Tile & metal roofs', 'Gutters'].map(c => <li key={c}><Icon name="check" />{c}</li>)}
+              {['Free quotes', 'Homes & businesses', 'Sydney-wide'].map(c => <li key={c}><Icon name="check" />{c}</li>)}
             </ul>
           </div>
         </div>
         <div className="hp-card">
           <b>Strength · Quality · Reliability</b>
-          <span>Homes, strata and commercial properties across Sydney.</span>
+          <span>Residential and commercial properties across Sydney.</span>
         </div>
       </section>
 
@@ -74,6 +74,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <AllServicesList />
+
       {/* ================= WHY ================= */}
       <section className="sec dk why-sec">
         <div className="wrap why">
@@ -91,7 +93,7 @@ export default function HomePage() {
             <p className="kicker rv">Why SPR Roofing Group</p>
             <h2 className="rv mt16">We treat every roof like <span className="gold">our own</span></h2>
             <p className="rv">
-              We turn up when we say we will, explain what we find in plain English, and give you a written quote before any work starts.
+              We are committed to reliable workmanship, competitive pricing and quality service. We turn up when we say we will, explain what we find in plain English, and give you a free written quote before any work starts.
             </p>
             <ul className="ticks rv">
               {why.map(w => <li key={w}><Icon name="check" />{w}</li>)}
