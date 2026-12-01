@@ -8,6 +8,11 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # One canonical host: http:// and www. -> https://sprroofing.com.au
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://sprroofing.com.au/$1 [R=301,L]
+
   # Old .html URLs (previous site) -> clean URLs, keeping Google rankings
   RewriteRule ^index\.html$ / [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-f

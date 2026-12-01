@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Roof Repairs Sydney | Leak, Tile & Metal Roofing | SPR Roofing',
   description:
-    'Professional roofing and property maintenance across Sydney: roof repairs, leak detection, roof replacement, tile and Colorbond roofing, gutters, skylights and storm damage. Free quotes.',
+    'Roof repairs, leak detection, roof replacement, tile and Colorbond roofing, gutters and storm damage for homes and businesses across Sydney. Free quotes.',
   path: '/',
 });
 

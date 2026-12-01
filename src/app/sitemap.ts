@@ -5,7 +5,9 @@ import { abs } from '@/lib/site';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  // Bump this when page content changes. A build-time date would tell Google
+  // every page changed on every deploy, and it learns to ignore lastmod.
+  const lastModified = new Date('2026-12-02');
   const page = (path: string, priority: number, changeFrequency: 'weekly' | 'monthly' = 'monthly') => ({
     url: abs(path),
     lastModified,

@@ -9,7 +9,7 @@ const pages = [
   'services/roof-restoration/index.html', 'services/roof-painting/index.html', 'services/gutter-repairs/index.html',
   'services/storm-damage-repairs/index.html', 'services/roof-inspections/index.html', 'services/commercial-roofing/index.html',
 ];
-const files = ['sitemap.xml', 'robots.txt', 'manifest.webmanifest', '.htaccess', 'images/og-default.jpg'];
+const files = ['sitemap.xml', 'robots.txt', 'manifest.webmanifest', '.htaccess', 'images/og-default.jpg', 'google04215ca87a182bab.html'];
 
 const problems = [];
 for (const f of [...pages, ...files]) if (!existsSync(join(out, f))) problems.push(`missing out/${f}`);
