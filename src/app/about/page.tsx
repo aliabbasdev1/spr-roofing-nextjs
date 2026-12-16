@@ -4,11 +4,12 @@ import Img from '@/components/Img';
 import QuoteSection from '@/components/QuoteSection';
 import { CtaBand, PageHero, RealtorBox, SecHead } from '@/components/sections';
 import { pageMetadata } from '@/lib/seo';
+import { site } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: 'About SPR Roofing Group | Sydney Roofers You Can Rely On',
   description:
-    'About SPR Roofing Group: Sydney roofers you can rely on, from the team behind Sydney Property Realtor. Meet the team built on strength, quality and reliability.',
+    'About SPR Roofing Group: professional roofing and property maintenance for homes and businesses across Sydney, from the team behind Sydney Property Realtor.',
   path: '/about/',
 });
 
@@ -19,12 +20,12 @@ const values: { icon: IconName; title: string; text: string }[] = [
 ];
 
 const promise = [
-  'A written quote before any work starts',
+  'A free, written quote before any work starts',
   'Plain-English explanations, with photos',
   'Respect for your home and a clean site',
-  'Homes, strata and commercial properties',
-  'Service across all of Sydney',
-  'One team from first message to final clean-up',
+  'Competitive, upfront pricing',
+  'Residential & commercial properties, Sydney-wide',
+  'Registered Australian business, ' + site.abn,
 ];
 
 export default function AboutPage() {
@@ -37,7 +38,7 @@ export default function AboutPage() {
         crumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]}
         kicker="About us"
         title="Sydney roofers you can *rely on*"
-        lead="SPR Roofing Group was built on a simple idea: treat every roof like it belongs to our own family. Your roof. Our responsibility."
+        lead="We are a professional roofing and property maintenance service provider for residential and commercial properties across Sydney. Your roof. Our responsibility."
       />
 
       <section className="sec">
@@ -54,8 +55,14 @@ export default function AboutPage() {
               problems are left too long, and how hard it can be to find a roofer who turns up, explains things clearly and does the job properly.
             </p>
             <p className="rv body-p">
-              So we built a roofing business around those basics. We handle leak repairs, tile and metal roofing, restorations, painting, gutters,
-              storm damage and inspections for homes, strata and commercial properties across Sydney.
+              So we built a roofing and property maintenance business around those basics. We offer comprehensive roofing solutions for residential
+              and commercial properties across Sydney: roof repairs and restoration, leak detection, roof replacement and installation, tile, metal
+              and Colorbond roofing, gutters and downpipes, flashings, ridge capping and repointing, roof painting and pressure cleaning, skylights,
+              storm and wind damage repairs, inspections and general roof maintenance.
+            </p>
+            <p className="rv body-p">
+              We are committed to reliable workmanship, competitive pricing and quality service. Whether you need a minor roof repair, a leak
+              investigation or a complete roofing solution, we are ready to assist.
             </p>
             <RealtorBox />
           </div>

@@ -351,6 +351,10 @@ footer{border-top:1px solid var(--line);padding:90px 0 30px}
 .promise-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .promise-list li{display:flex;gap:14px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff;font-weight:600}
 .promise-list svg{flex:0 0 26px;height:26px;padding:5px;border-radius:50%;background:var(--ink);color:var(--gold)}
+.svc-list li{padding:0}
+.svc-list a{display:flex;gap:14px;align-items:flex-start;width:100%;padding:18px 20px;border-radius:18px;color:inherit;transition:color .3s}
+.svc-list li:has(a:hover){border-color:#d9b46a}
+.svc-list a:hover{color:var(--gold-deep)}
 
 /* areas */
 .area-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none}
@@ -366,6 +370,7 @@ footer{border-top:1px solid var(--line);padding:90px 0 30px}
 
 /* contact */
 .contact-cards-sec{padding-bottom:20px}
+.contact-abn{text-align:center;font-size:14px;letter-spacing:.04em}
 .cc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .cc{display:flex;flex-direction:column;gap:6px;padding:28px 26px;border:1px solid var(--line);border-radius:22px;background:#fff;transition:border-color .5s,transform .6s,box-shadow .6s}
 .cc:hover{border-color:#d9b46a;transform:translateY(-6px);box-shadow:0 24px 44px -28px rgba(80,55,10,.35)}

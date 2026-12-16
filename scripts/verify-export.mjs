@@ -9,7 +9,7 @@ const pages = [
   'services/roof-restoration/index.html', 'services/roof-painting/index.html', 'services/gutter-repairs/index.html',
   'services/storm-damage-repairs/index.html', 'services/roof-inspections/index.html', 'services/commercial-roofing/index.html',
 ];
-const files = ['sitemap.xml', 'robots.txt', 'manifest.webmanifest', '.htaccess', 'images/og-default.jpg'];
+const files = ['sitemap.xml', 'robots.txt', 'manifest.webmanifest', '.htaccess', 'images/og-default.jpg', 'google04215ca87a182bab.html'];
 
 const problems = [];
 for (const f of [...pages, ...files]) if (!existsSync(join(out, f))) problems.push(`missing out/${f}`);
@@ -17,7 +17,7 @@ for (const f of pages) {
   const p = join(out, f);
   if (!existsSync(p)) continue;
   const html = readFileSync(p, 'utf8');
-  if (!html.includes('0479 083 101')) problems.push(`${f}: phone number not in HTML`);
+  if (!html.includes('0420 150 956')) problems.push(`${f}: phone number not in HTML`);
   if (!/<h1[\s>]/.test(html)) problems.push(`${f}: no <h1>`);
   if (f !== '404.html' && !html.includes('rel="canonical"')) problems.push(`${f}: no canonical`);
 }

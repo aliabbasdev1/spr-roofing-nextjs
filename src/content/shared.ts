@@ -12,15 +12,40 @@ export const defaultSteps: Step[] = [
   { title: 'Job done right', text: 'We finish, clean up and walk you through the work.' },
 ];
 
+/** Every service we offer, each linked to the page that covers it. */
+export const allServices: { name: string; slug: string }[] = [
+  { name: 'Roof repairs and restoration', slug: 'roof-restoration' },
+  { name: 'Roof leak detection and repairs', slug: 'roof-leak-repairs' },
+  { name: 'Roof replacement and installation', slug: 'metal-roofing' },
+  { name: 'Tile roof repairs and replacement', slug: 'tile-roof-repairs' },
+  { name: 'Metal roofing and Colorbond roofing', slug: 'metal-roofing' },
+  { name: 'Gutter repairs, replacement and installation', slug: 'gutter-repairs' },
+  { name: 'Gutter cleaning and maintenance', slug: 'gutter-repairs' },
+  { name: 'Downpipe repairs and replacement', slug: 'gutter-repairs' },
+  { name: 'Roof inspections and maintenance', slug: 'roof-inspections' },
+  { name: 'Flashing repairs and replacement', slug: 'roof-leak-repairs' },
+  { name: 'Ridge capping and repointing', slug: 'tile-roof-repairs' },
+  { name: 'Roof painting and pressure cleaning', slug: 'roof-painting' },
+  { name: 'Storm and wind damage repairs', slug: 'storm-damage-repairs' },
+  { name: 'Skylight installation and repairs', slug: 'roof-leak-repairs' },
+  { name: 'General roof maintenance', slug: 'roof-inspections' },
+];
+
 export const formServices = [
-  'Roof leak repair',
+  'Roof leak detection / repair',
+  'Roof repairs / restoration',
+  'Roof replacement / installation',
   'Tile roof repair / replacement',
-  'Metal roofing',
-  'Roof restoration',
-  'Roof painting',
-  'Gutter repair / replacement',
+  'Metal / Colorbond roofing',
+  'Ridge capping / repointing',
+  'Flashing repair / replacement',
+  'Roof painting / pressure cleaning',
+  'Gutter repair / replacement / installation',
+  'Gutter cleaning / maintenance',
+  'Downpipe repair / replacement',
+  'Skylight installation / repair',
   'Storm or wind damage',
-  'Maintenance / inspection',
+  'Roof inspection / maintenance',
   'Commercial roofing',
   'Not sure',
 ] as const;
@@ -39,8 +64,12 @@ export const contactFaqs = [
     a: 'We service homes and businesses across all of Sydney, from the Northern Beaches to the Sutherland Shire and out to Penrith. See our service areas page for the regions we cover.',
   },
   {
+    q: 'What services do you offer?',
+    a: 'Roof repairs and restoration, leak detection, roof replacement and installation, tile, metal and Colorbond roofing, gutter repairs, installation and cleaning, downpipes, flashings, ridge capping and repointing, roof painting and pressure cleaning, skylights, storm and wind damage repairs, inspections and general roof maintenance.',
+  },
+  {
     q: 'Do you work on commercial properties?',
-    a: 'Yes. We work on strata buildings, shops, offices and warehouses as well as homes.',
+    a: 'Yes. We work on residential and commercial properties, including strata buildings, shops, offices and warehouses as well as homes.',
   },
 ];
 

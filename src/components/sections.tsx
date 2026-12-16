@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { services, type Service } from '@/content/services';
-import { defaultSteps, stepIcons, type Step } from '@/content/shared';
+import { allServices, defaultSteps, stepIcons, type Step } from '@/content/shared';
 import type { ImageName } from '@/lib/images';
 import { breadcrumbSchema, type Crumb } from '@/lib/seo';
 import { site, telHref } from '@/lib/site';
@@ -95,6 +95,33 @@ export function ServiceCard({ s, headingLevel = 3 }: { s: Service; headingLevel?
 
 export function ServiceGrid({ items = services, headingLevel = 3 }: { items?: Service[]; headingLevel?: 2 | 3 }) {
   return <div className="svc-grid">{items.map(s => <ServiceCard key={s.slug} s={s} headingLevel={headingLevel} />)}</div>;
+}
+
+/* ---------- Full list of every service ---------- */
+export function AllServicesList({
+  kicker = 'Everything we do',
+  title = 'Complete roofing & *property maintenance*',
+  text = 'Professional roofing and property maintenance for residential and commercial properties across Sydney. Whether you need a minor roof repair, a leak investigation or a complete roofing solution, we are ready to assist.',
+}: { kicker?: string; title?: string; text?: string }) {
+  return (
+    <section className="sec">
+      <div className="wrap promise">
+        <div>
+          <p className="kicker rv">{kicker}</p>
+          <h2 className="rv mt16"><Rich text={title} /></h2>
+          <p className="rv body-p">{text}</p>
+          <a href="#quote" className="btn btn-gold rv" style={{ marginTop: 10 }}>Get a Free Quote</a>
+        </div>
+        <ul className="promise-list svc-list">
+          {allServices.map(s => (
+            <li className="rv" key={s.name}>
+              <Link href={`/services/${s.slug}/`}><Icon name="check" />{s.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }
 
 /* ---------- Process timeline ---------- */

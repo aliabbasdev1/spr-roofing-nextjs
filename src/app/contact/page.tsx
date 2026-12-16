@@ -10,7 +10,7 @@ import { mailHref, site, telHref, waHref } from '@/lib/site';
 export const metadata = pageMetadata({
   title: 'Contact SPR Roofing Group | Free Roofing Quote Sydney',
   description:
-    'Contact SPR Roofing Group for a free roofing quote Sydney-wide. Call, WhatsApp or email us with your suburb and a few roof photos and our team will get back to you.',
+    'Contact SPR Roofing Group for a free quote on roofing and property maintenance Sydney-wide. Call, WhatsApp or email us with your suburb and a few roof photos.',
   path: '/contact/',
 });
 
@@ -25,7 +25,7 @@ export default function ContactPage() {
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]}
         kicker="Contact us"
         title="Let's talk about *your roof*"
-        lead="Call, WhatsApp or email our team, or use the form below to prepare your quote request in a couple of minutes."
+        lead="Whether you need a minor roof repair, a leak investigation or a complete roofing solution, we are ready to assist. Contact us today for a free quote."
       />
       <section className="sec contact-cards-sec" aria-label="Contact options">
         <div className="wrap cc-grid">
@@ -53,6 +53,11 @@ export default function ContactPage() {
             <b>All of Sydney</b>
             <span className="cc-go">See areas <Icon name="arrow" /></span>
           </Link>
+        </div>
+      </section>
+      <section className="contact-abn" aria-label="Business details">
+        <div className="wrap">
+          <p className="rv muted">{site.name} · {site.abn} · Residential &amp; commercial roofing across Sydney</p>
         </div>
       </section>
       <QuoteSection title="Request your *free quote*" />

@@ -9,18 +9,18 @@ export const site = {
   url: 'https://sprroofing.com.au',
   slogan: 'Your roof. Our responsibility.',
   description:
-    'Roofing and roof repair specialists for homes and businesses across Sydney. Your roof. Our responsibility.',
+    'Professional roofing and property maintenance for residential and commercial properties across Sydney. Your roof. Our responsibility.',
 
   phone: {
-    display: '0479 083 101',
-    e164: '+61479083101',
+    display: '0420 150 956',
+    e164: '+61420150956',
   },
-  whatsapp: '61479083101', // wa.me format: country code, no +
+  whatsapp: '61420150956', // wa.me format: country code, no +
   email: 'info@sprroofing.com.au',
 
   /** Add these when available. Empty values are hidden everywhere. */
   licence: '', // e.g. 'NSW Contractor Licence No. 123456C'
-  abn: '', // e.g. 'ABN 12 345 678 901'
+  abn: 'ABN 55 104 784 604',
 
   locale: 'en_AU',
   region: 'NSW',

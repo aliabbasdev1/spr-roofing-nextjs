@@ -32,7 +32,7 @@ export const services: Service[] = [
     "number": "01",
     "name": "Roof Leak Repairs",
     "menuName": "Roof Leak Repairs",
-    "summary": "We find where water is really getting in and fix the cause, not just the stain.",
+    "summary": "Leak detection that finds where water is really getting in, plus flashing and skylight repairs.",
     "icon": "leak",
     "cardImage": "ceiling-leak",
     "cardFlip": false,
@@ -89,8 +89,8 @@ export const services: Service[] = [
         "text": "Re-bedding and re-pointing where ridge caps are letting water in."
       },
       {
-        "title": "Gutter & valley clearing",
-        "text": "Blockages that push water back under the roof removed."
+        "title": "Skylights",
+        "text": "Leaking skylights resealed or repaired, and new skylights installed."
       },
       {
         "title": "Clear report",
@@ -129,6 +129,10 @@ export const services: Service[] = [
         "a": "Yes. We repair leaks on both tiled and metal roofs, including flashings, ridge caps, sheets and tiles."
       },
       {
+        "q": "Do you install and repair skylights?",
+        "a": "Yes. We repair and reseal leaking skylights, replace worn skylight flashings and install new skylights on tiled and metal roofs."
+      },
+      {
         "q": "What do you need from me for a quote?",
         "a": "Your suburb, a short description of the problem, and a few photos of the stain and the roof taken from the ground."
       }
@@ -139,14 +143,14 @@ export const services: Service[] = [
       "roof-inspections"
     ],
     "quoteTitle": "Get a quote for *roof leak repairs*",
-    "formService": "Roof leak repair"
+    "formService": "Roof leak detection / repair"
   },
   {
     "slug": "tile-roof-repairs",
     "number": "02",
     "name": "Tile Roof Repairs",
     "menuName": "Tile Roof Repairs & Replacement",
-    "summary": "Cracked and slipped tiles replaced, ridge caps re-bedded and re-pointed.",
+    "summary": "Tile repairs and replacement, ridge capping re-bedded and repointed.",
     "icon": "tile",
     "cardImage": "tile-texture",
     "cardFlip": false,
@@ -258,21 +262,21 @@ export const services: Service[] = [
   {
     "slug": "metal-roofing",
     "number": "03",
-    "name": "Metal Roofing",
-    "menuName": "Metal Roofing",
-    "summary": "New metal roofs and full re-roofs in a range of popular colours.",
+    "name": "Metal & Colorbond Roofing",
+    "menuName": "Metal & Colorbond Roofing",
+    "summary": "Roof replacement and new installations in metal and Colorbond, in a range of colours.",
     "icon": "metal",
     "cardImage": "roof-dusk",
     "cardFlip": false,
-    "metaTitle": "Metal Roofing Sydney | New Roofs & Re-Roofing | SPR Roofing",
-    "metaDescription": "Metal roofing Sydney homes and businesses: new metal roofs, re-roofs from tile to metal and metal roof repairs in a range of colours. Request your free quote.",
+    "metaTitle": "Metal & Colorbond Roofing Sydney | Roof Replacement | SPR Roofing",
+    "metaDescription": "Metal and Colorbond roofing Sydney-wide: roof replacement, new roof installation, tile-to-metal re-roofs and metal roof repairs. Request your free quote.",
     "hero": {
       "image": "roof-dusk",
       "alt": "Charcoal metal roof on a Sydney home at dusk",
       "flip": false,
-      "kicker": "New roofs & re-roofing",
-      "title": "Metal roofing *Sydney*",
-      "lead": "Metal roofs are light, durable and suit both modern and classic Sydney homes. We install new metal roofs, re-roof from tile to metal and repair existing metal roofs."
+      "kicker": "Roof replacement & installation",
+      "title": "Metal & Colorbond roofing *Sydney*",
+      "lead": "Metal and Colorbond roofs are light, durable and suit both modern and classic Sydney homes. We replace old roofs, install new ones, re-roof from tile to metal and repair existing metal roofs."
     },
     "intro": {
       "title": "A roof built for *Sydney weather*",
@@ -350,7 +354,7 @@ export const services: Service[] = [
       },
       {
         "q": "What colours are available?",
-        "a": "Metal roofing comes in a wide range of colours, from charcoal and greys to greens and lighter shades. We can show you samples and help you choose one that suits your home."
+        "a": "Metal and Colorbond roofing comes in a wide range of colours, from charcoal and greys to greens and lighter shades. We can show you samples and help you choose one that suits your home."
       },
       {
         "q": "Is a metal roof noisy in the rain?",
@@ -367,7 +371,7 @@ export const services: Service[] = [
       "commercial-roofing"
     ],
     "quoteTitle": "Get a quote for *metal roofing*",
-    "formService": "Metal roofing"
+    "formService": "Metal / Colorbond roofing"
   },
   {
     "slug": "roof-restoration",
@@ -481,18 +485,18 @@ export const services: Service[] = [
       "roof-inspections"
     ],
     "quoteTitle": "Get a quote for *roof restoration*",
-    "formService": "Roof restoration"
+    "formService": "Roof repairs / restoration"
   },
   {
     "slug": "roof-painting",
     "number": "05",
-    "name": "Roof Painting",
-    "menuName": "Roof Painting",
-    "summary": "Protective coatings that refresh your roof colour and kerb appeal.",
+    "name": "Roof Painting & Cleaning",
+    "menuName": "Roof Painting & Pressure Cleaning",
+    "summary": "Pressure cleaning and protective coatings that refresh your roof and kerb appeal.",
     "icon": "paint",
     "cardImage": "roof-colours",
     "cardFlip": false,
-    "metaTitle": "Roof Painting Sydney | Protective Roof Coatings | SPR Roofing",
+    "metaTitle": "Roof Painting & Pressure Cleaning Sydney | SPR Roofing",
     "metaDescription": "Roof painting Sydney homeowners love: proper preparation and protective coatings for tile and metal roofs in the colour you choose. Refresh your roof – ask for a quote.",
     "hero": {
       "image": "roof-colours",
@@ -529,8 +533,8 @@ export const services: Service[] = [
     },
     "included": [
       {
-        "title": "Surface cleaning",
-        "text": "High-pressure clean to remove dirt, moss and old loose coating."
+        "title": "Pressure cleaning",
+        "text": "High-pressure clean to remove dirt, moss and old loose coating. Also available on its own."
       },
       {
         "title": "Repairs first",
@@ -595,26 +599,26 @@ export const services: Service[] = [
       "roof-inspections"
     ],
     "quoteTitle": "Get a quote for *roof painting*",
-    "formService": "Roof painting"
+    "formService": "Roof painting / pressure cleaning"
   },
   {
     "slug": "gutter-repairs",
     "number": "06",
-    "name": "Gutter Repairs",
-    "menuName": "Gutter Repairs & Replacement",
-    "summary": "Leaking, sagging or overflowing gutters and downpipes repaired or replaced.",
+    "name": "Gutters & Downpipes",
+    "menuName": "Gutters, Downpipes & Cleaning",
+    "summary": "Gutter repairs, replacement, installation and cleaning, plus downpipe repairs.",
     "icon": "gutter",
     "cardImage": "gutter-rain",
     "cardFlip": false,
-    "metaTitle": "Gutter Repairs Sydney | Gutter & Downpipe Replacement | SPR",
-    "metaDescription": "Gutter repairs Sydney-wide: leaking joints, sagging runs, overflowing gutters and downpipes repaired or replaced. Send a photo from the ground for a quick quote.",
+    "metaTitle": "Gutter Repairs & Cleaning Sydney | Downpipes | SPR Roofing",
+    "metaDescription": "Gutter repairs, replacement, installation and cleaning Sydney-wide, plus downpipe repairs and replacement. Send a photo from the ground for a quick quote.",
     "hero": {
       "image": "gutter-rain",
       "alt": "Gutter overflowing during heavy rain",
       "flip": false,
       "kicker": "Gutters & downpipes",
-      "title": "Gutter repairs *Sydney*",
-      "lead": "Gutters move rainwater away from your roof and walls. When they leak, sag or overflow, water ends up where it shouldn't. We repair and replace gutters and downpipes so rain goes where it should."
+      "title": "Gutter repairs & cleaning *Sydney*",
+      "lead": "Gutters move rainwater away from your roof and walls. When they leak, sag or overflow, water ends up where it shouldn't. We repair, replace, install and clean gutters and downpipes so rain goes where it should."
     },
     "intro": {
       "title": "Where does *the rain go?*",
@@ -651,16 +655,16 @@ export const services: Service[] = [
         "text": "Sagging gutters adjusted so water flows to the outlets."
       },
       {
-        "title": "Gutter replacement",
-        "text": "Rusted or damaged gutters replaced with new runs."
+        "title": "Replacement & installation",
+        "text": "Rusted or damaged gutters replaced, and new gutters installed."
       },
       {
         "title": "Downpipe repairs",
         "text": "Downpipes cleared, repaired or replaced."
       },
       {
-        "title": "Blockage clearing",
-        "text": "Leaves and debris removed from gutters and outlets."
+        "title": "Gutter cleaning",
+        "text": "Leaves and debris cleared from gutters and outlets, once-off or as regular maintenance."
       },
       {
         "title": "Fascia check",
@@ -701,6 +705,10 @@ export const services: Service[] = [
       {
         "q": "Do you replace downpipes as well?",
         "a": "Yes. We repair and replace downpipes along with gutters."
+      },
+      {
+        "q": "Do you offer gutter cleaning?",
+        "a": "Yes. We clean gutters and outlets as a once-off job or as part of regular maintenance, which is worth doing if you have trees near the house."
       }
     ],
     "related": [
@@ -709,7 +717,7 @@ export const services: Service[] = [
       "metal-roofing"
     ],
     "quoteTitle": "Get a quote for *gutter repairs*",
-    "formService": "Gutter repair / replacement"
+    "formService": "Gutter repair / replacement / installation"
   },
   {
     "slug": "storm-damage-repairs",
@@ -828,9 +836,9 @@ export const services: Service[] = [
   {
     "slug": "roof-inspections",
     "number": "08",
-    "name": "Roof Inspections",
+    "name": "Roof Inspections & Maintenance",
     "menuName": "Roof Maintenance & Inspections",
-    "summary": "Regular check-ups that catch small problems before they get expensive.",
+    "summary": "Inspections and general roof maintenance that catch small problems early.",
     "icon": "inspect",
     "cardImage": "tile-ridge",
     "cardFlip": false,
@@ -937,7 +945,7 @@ export const services: Service[] = [
       "commercial-roofing"
     ],
     "quoteTitle": "Get a quote for *roof inspections*",
-    "formService": "Maintenance / inspection"
+    "formService": "Roof inspection / maintenance"
   },
   {
     "slug": "commercial-roofing",
