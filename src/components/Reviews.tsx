@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { googleSummary, reviews as liveReviews, sampleReviews, type Review } from '@/content/reviews';
 import { site } from '@/lib/site';
 import { Rich } from './Rich';
@@ -52,7 +53,7 @@ export default function Reviews({
   const isSample = liveReviews.length === 0;
   if (isSample && !isDev) return null;
   const items = isSample ? sampleReviews : liveReviews;
-  const columns = toColumns(items, 3);
+  const columns = toColumns(items, Math.min(3, items.length));
 
   return (
     <section className="sec rvw-sec" aria-labelledby="rvw-h">
@@ -80,7 +81,7 @@ export default function Reviews({
           )}
         </div>
 
-        <div className="rvw-wall">
+        <div className="rvw-wall" style={{ '--cols': columns.length } as CSSProperties}>
           {columns.map((col, ci) => (
             <div className={`rvw-col c${ci + 1}`} key={ci}>
               <div className="rvw-track" style={{ animationDuration: `${col.length * (ci === 1 ? 7 : 6)}s` }}>

@@ -16,6 +16,16 @@ export type Review = {
 
 export const reviews: Review[] = [
   // { name: 'Jane D.', rating: 5, text: 'Paste the review text here exactly as it appears on Google.' },
+  {
+    name: 'D & A Martin',
+    rating: 5,
+    text: 'This company was great. Arrived to help with a broken gutter and worked around my busy work schedule - price was reasonable and also assisted to clean some leaves from my gutter and instead of drumming up more work, was honest and said I didn’t need gutter guard at the moment as the gutters were clear and no trees near them. Honestly is hard to find. Well done and I would recommend this company.',
+  },
+  {
+    name: 'nayak nilam',
+    rating: 5,
+    text: 'They are Exceptionally good\nWe used them once and referred them to our group\nThey never disappoint',
+  },
 ];
 
 /**
