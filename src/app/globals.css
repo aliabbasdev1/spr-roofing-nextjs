@@ -531,3 +531,46 @@ footer{border-top:1px solid var(--line);padding:90px 0 30px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* ---------- Google reviews wall ---------- */
+.rvw-sec{background:var(--bg2);overflow:hidden}
+.rvw{display:grid;grid-template-columns:.78fr 1.22fr;gap:60px;align-items:center}
+.rvw-copy{max-width:420px}
+.rvw-score{display:flex;align-items:center;gap:16px;margin:6px 0 26px;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;width:max-content}
+.rvw-score>b{font-family:var(--display);font-size:42px;font-weight:800;line-height:1}
+.rvw-score span{display:block;font-size:14px;color:var(--muted)}
+.rvw-dev{margin-top:22px;font-size:13px;line-height:1.5;color:#8a1f1f;background:#fbe9e7;border:1px dashed #d9a39b;border-radius:10px;padding:10px 14px}
+.rvw-stars{color:var(--gold);letter-spacing:.12em;font-size:15px;line-height:1}
+.rvw-stars .off{color:var(--line)}
+.rvw-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;height:620px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.rvw>*,.rvw-col{min-width:0}
+.rvw-col{overflow:hidden}
+.rvw-track{animation:rvwUp linear infinite;will-change:transform}
+.rvw-col.c2 .rvw-track{animation-name:rvwDown}
+.rvw-wall:hover .rvw-track{animation-play-state:paused}
+@keyframes rvwUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes rvwDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.rvw-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 10px 30px -22px rgba(22,22,26,.35)}
+.rvw-card blockquote{margin:12px 0 16px;font-size:15.5px;line-height:1.55;color:var(--text)}
+.rvw-card figcaption{display:flex;align-items:center;gap:12px}
+.rvw-card .av{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold);font-family:var(--display);font-weight:700}
+.rvw-card b{display:block;font-size:14.5px;line-height:1.3}
+.rvw-card small{display:block;font-size:12.5px;color:var(--muted)}
+@media (max-width:1080px){
+  .rvw{grid-template-columns:1fr;gap:44px}
+  .rvw-copy{max-width:640px}
+}
+@media (max-width:760px){
+  .rvw-wall{grid-template-columns:1fr 1fr;height:540px;gap:14px}
+  .rvw-col.c3{display:none}
+  .rvw-card{padding:18px;margin-bottom:14px}
+}
+@media (max-width:480px){
+  .rvw-wall{grid-template-columns:1fr}
+  .rvw-col.c2{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .rvw-track{animation:none!important;transform:none!important}
+  .rvw-dup,.rvw-card.rep{display:none}
+  .rvw-wall{height:auto;max-height:none;-webkit-mask-image:none;mask-image:none}
+}

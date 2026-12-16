@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Icon, { type IconName } from '@/components/Icon';
 import Img from '@/components/Img';
 import QuoteSection from '@/components/QuoteSection';
+import Reviews from '@/components/Reviews';
 import { SplitTitle } from '@/components/Rich';
 import { AllServicesList, CtaBand, HeroCtas, Process, SecHead, ServiceGrid } from '@/components/sections';
 import { signs } from '@/content/shared';
@@ -173,6 +174,7 @@ export default function HomePage() {
       </section>
 
       <Process text="No pushy sales, just a clear process and a team that keeps you updated." />
+      <Reviews />
       <CtaBand />
       <QuoteSection />
     </>

@@ -4,6 +4,7 @@ import FaqSection from '@/components/FaqSection';
 import Icon from '@/components/Icon';
 import JsonLd from '@/components/JsonLd';
 import QuoteSection from '@/components/QuoteSection';
+import Reviews from '@/components/Reviews';
 import { Rich } from '@/components/Rich';
 import { CtaBand, PageHero, Process, RealtorBox, SecHead, ServiceCard } from '@/components/sections';
 import { serviceBySlug, services } from '@/content/services';
@@ -91,6 +92,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      <Reviews title="Trusted by *Sydney* homeowners" />
       <CtaBand image="roof-dusk" text="Whatever the job, our team is ready to help. Send a message and we'll come back to you with next steps." />
       <QuoteSection title={s.quoteTitle} defaultService={s.formService} />
       <JsonLd data={serviceSchema({ name: s.name, description: s.metaDescription, path })} />

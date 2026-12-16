@@ -1,5 +1,6 @@
 import Icon from '@/components/Icon';
 import QuoteSection from '@/components/QuoteSection';
+import Reviews from '@/components/Reviews';
 import { CtaBand, PageHero, SecHead } from '@/components/sections';
 import { areas } from '@/content/areas';
 import { pageMetadata } from '@/lib/seo';
@@ -48,6 +49,7 @@ export default function ServiceAreasPage() {
           </div>
         </div>
       </section>
+      <Reviews title="Trusted *Sydney-wide*" />
       <CtaBand />
       <QuoteSection />
     </>

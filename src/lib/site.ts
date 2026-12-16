@@ -21,6 +21,8 @@ export const site = {
   /** Add these when available. Empty values are hidden everywhere. */
   licence: '', // e.g. 'NSW Contractor Licence No. 123456C'
   abn: 'ABN 55 104 784 604',
+  /** Link to the Google Business Profile reviews (Google Maps > Share > Copy link). Empty hides the button. */
+  googleReviewsUrl: '' as string,
 
   locale: 'en_AU',
   region: 'NSW',

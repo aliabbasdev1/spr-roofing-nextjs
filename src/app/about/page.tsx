@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Icon, { type IconName } from '@/components/Icon';
 import Img from '@/components/Img';
 import QuoteSection from '@/components/QuoteSection';
+import Reviews from '@/components/Reviews';
 import { CtaBand, PageHero, RealtorBox, SecHead } from '@/components/sections';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -98,6 +99,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Reviews />
       <CtaBand />
       <QuoteSection />
     </>

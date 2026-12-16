@@ -1,5 +1,6 @@
 import JsonLd from '@/components/JsonLd';
 import QuoteSection from '@/components/QuoteSection';
+import Reviews from '@/components/Reviews';
 import { AllServicesList, CtaBand, PageHero, Process, ServiceGrid } from '@/components/sections';
 import { services } from '@/content/services';
 import { pageMetadata } from '@/lib/seo';
@@ -29,6 +30,7 @@ export default function ServicesPage() {
       </section>
       <AllServicesList kicker="Full service list" title="Every job, *one team*" />
       <Process text="A clear process and a team that keeps you updated." />
+      <Reviews />
       <CtaBand />
       <QuoteSection />
       <JsonLd
