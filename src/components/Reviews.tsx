@@ -1,10 +1,22 @@
 import type { CSSProperties } from 'react';
-import { googleSummary, reviews as liveReviews, sampleReviews, type Review } from '@/content/reviews';
+import {
+  googleSummary,
+  reviews as liveReviews,
+  sampleReviews,
+  testimonials,
+} from '@/content/reviews';
 import { site } from '@/lib/site';
 import { Rich } from './Rich';
 
 const isDev = process.env.NODE_ENV === 'development';
 const MIN_PER_COLUMN = 4;
+
+type DisplayReview = {
+  name: string;
+  rating: number | null;
+  text: string;
+  label: string;
+};
 
 function Stars({ n }: { n: number }) {
   return (
@@ -15,53 +27,65 @@ function Stars({ n }: { n: number }) {
   );
 }
 
-function Card({ r, rep = false }: { r: Review; rep?: boolean }) {
+function Card({ r, rep = false }: { r: DisplayReview; rep?: boolean }) {
   return (
     <figure className={`rvw-card${rep ? ' rep' : ''}`} aria-hidden={rep || undefined}>
-      <Stars n={r.rating} />
+      {r.rating !== null && <Stars n={r.rating} />}
       <blockquote>{r.text}</blockquote>
       <figcaption>
         <span className="av" aria-hidden="true">{r.name.trim().charAt(0).toUpperCase()}</span>
-        <span><b>{r.name}</b><small>Google review</small></span>
+        <span><b>{r.name}</b><small>{r.label}</small></span>
       </figcaption>
     </figure>
   );
 }
 
-/** Split reviews round-robin into columns, repeating short columns so the loop never shows a gap. */
-function toColumns(items: Review[], count: number) {
-  const cols: Review[][] = Array.from({ length: count }, () => []);
+/** Keep the original animated wall when there are enough entries to fill it. */
+function toColumns(items: DisplayReview[], count: number) {
+  const cols: DisplayReview[][] = Array.from({ length: count }, () => []);
   items.forEach((r, i) => cols[i % count].push(r));
-  return cols.map((col, ci) => {
-    const base = col.length ? col : items.slice(ci % items.length, ci % items.length + 1);
-    const filled = base.map(r => ({ r, rep: false }));
-    while (filled.length < MIN_PER_COLUMN) filled.push(...base.map(r => ({ r, rep: true })));
-    return filled;
-  });
+  return cols.map(col => col.map(r => ({ r, rep: false })));
 }
 
-/**
- * Google reviews wall: heading on the left, three auto-scrolling columns on the right
- * (outer columns move up, the middle one down). Pure CSS animation, pauses on hover,
- * static for visitors who prefer reduced motion.
- */
 export default function Reviews({
-  kicker = 'Google reviews',
+  kicker = 'Customer reviews',
   title = 'What our *customers* say',
-  text = 'Real feedback from homeowners and businesses across Sydney, straight from our Google Business Profile.',
+  text = 'Feedback from homeowners and businesses across Sydney.',
 }: { kicker?: string; title?: string; text?: string }) {
-  const isSample = liveReviews.length === 0;
+  const liveItems: DisplayReview[] = liveReviews.map(r => ({
+    ...r,
+    label: 'Google review',
+  }));
+
+  const testimonialItems: DisplayReview[] = testimonials.map(r => ({
+    name: r.name,
+    rating: r.rating,
+    text: r.text,
+    label: 'Customer review',
+  }));
+
+  const isSample = liveItems.length === 0 && testimonialItems.length === 0;
   if (isSample && !isDev) return null;
-  const items = isSample ? sampleReviews : liveReviews;
-  const columns = toColumns(items, Math.min(3, items.length));
+
+  const items: DisplayReview[] = isSample
+    ? sampleReviews.map(r => ({ ...r, label: 'Sample preview' }))
+    : [...liveItems, ...testimonialItems];
+
+  if (!items.length) return null;
+
+  const columnCount = Math.min(3, items.length);
+  const canLoop = items.length >= columnCount * MIN_PER_COLUMN;
+  const columns = canLoop ? toColumns(items, columnCount) : [];
 
   return (
     <section className="sec rvw-sec" aria-labelledby="rvw-h">
       <div className="wrap rvw">
         <div className="rvw-copy">
-          <p className="kicker rv">{kicker}</p>
-          <h2 className="rv mt16" id="rvw-h"><Rich text={title} /></h2>
-          <p className="rv body-p">{text}</p>
+          <p className="kicker rv">{isSample ? 'Review design preview' : kicker}</p>
+          <h2 className="rv mt16" id="rvw-h"><Rich text={isSample ? 'Review *card preview*' : title} /></h2>
+          <p className="rv body-p">
+            {isSample ? 'Sample cards for layout testing only.' : text}
+          </p>
           {googleSummary && (
             <div className="rvw-score rv">
               <b>{googleSummary.rating.toFixed(1)}</b>
@@ -81,18 +105,34 @@ export default function Reviews({
           )}
         </div>
 
-        <div className="rvw-wall" style={{ '--cols': columns.length } as CSSProperties}>
-          {columns.map((col, ci) => (
-            <div className={`rvw-col c${ci + 1}`} key={ci}>
-              <div className="rvw-track" style={{ animationDuration: `${col.length * (ci === 1 ? 7 : 6)}s` }}>
-                {col.map((c, i) => <Card r={c.r} rep={c.rep} key={`a${i}`} />)}
-                <div className="rvw-dup" aria-hidden="true">
-                  {col.map((c, i) => <Card r={c.r} key={`b${i}`} />)}
+        {canLoop ? (
+          <div className="rvw-wall" style={{ '--cols': columnCount } as CSSProperties}>
+            {columns.map((col, ci) => (
+              <div className={`rvw-col c${ci + 1}`} key={ci}>
+                <div className="rvw-track" style={{ animationDuration: `${col.length * (ci === 1 ? 7 : 6)}s` }}>
+                  {col.map((c, i) => <Card r={c.r} rep={c.rep} key={`a${i}`} />)}
+                  <div className="rvw-dup" aria-hidden="true">
+                    {col.map((c, i) => <Card r={c.r} key={`b${i}`} />)}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          // With a small number of reviews, show each once, without cloned cards or animation.
+          <div
+            className="rvw-wall"
+            style={{
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 225px), 1fr))',
+              height: 'auto',
+              overflow: 'visible',
+              maskImage: 'none',
+              WebkitMaskImage: 'none',
+            }}
+          >
+            {items.map((r, i) => <Card r={r} key={i} />)}
+          </div>
+        )}
       </div>
     </section>
   );
